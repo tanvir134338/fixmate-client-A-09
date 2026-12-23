@@ -10,9 +10,13 @@ import {
   Refrigerator,
   Tv,
   Waves,
-  Zap,
 } from "lucide-react";
 import ThemeToggle from "@/components/shared/theme-toggle";
+import {
+  HowItWorks,
+  LatestServices,
+  HomeFooter,
+} from "@/components/shared/home-sections";
 
 const categories = [
   {
@@ -77,7 +81,7 @@ const categories = [
   },
   {
     name: "Electrical",
-    icon: Zap,
+    icon: Wrench,
     number: "07",
     description: "Home electrical solutions",
     visual: "bg-[#F3F0E9]",
@@ -269,7 +273,6 @@ export default function Home() {
       {/* Service Categories */}
       <section className="bg-background px-5 py-20 sm:py-24 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-7xl">
-          {/* Section Heading */}
           <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-secondary">
@@ -299,7 +302,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Illustrated Category Cards */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => {
               const Icon = category.icon;
@@ -310,11 +312,9 @@ export default function Home() {
                   href={`/services?category=${encodeURIComponent(category.name)}`}
                   className="group overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-xl hover:shadow-primary/10"
                 >
-                  {/* Illustration Area */}
                   <div
                     className={`relative flex h-44 items-center justify-center overflow-hidden sm:h-48 ${category.visual} ${category.darkVisual}`}
                   >
-                    {/* Grid Texture */}
                     <div
                       className="absolute inset-0 opacity-[0.12] dark:opacity-[0.08]"
                       style={{
@@ -324,26 +324,21 @@ export default function Home() {
                       }}
                     />
 
-                    {/* Category Label */}
                     <span className="absolute left-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-primary shadow-sm backdrop-blur-sm dark:bg-[#172B3A]/90 dark:text-[#E8F1F5]">
                       {category.name}
                     </span>
 
-                    {/* Soft Circular Background */}
                     <div className="absolute h-36 w-36 rounded-full bg-white/65 blur-xl transition-transform duration-500 group-hover:scale-125 dark:bg-[#A5E1E5]/10" />
 
-                    {/* Large Illustration Icon */}
                     <Icon
                       size={84}
                       strokeWidth={1.35}
                       className={`relative z-10 transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 ${category.iconColor} ${category.darkIconColor}`}
                     />
 
-                    {/* Decorative Accent */}
                     <span className="absolute bottom-5 right-6 h-2 w-2 rounded-full bg-white/90 dark:bg-[#A5E1E5]/60" />
                   </div>
 
-                  {/* Card Information */}
                   <div className="p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -366,7 +361,6 @@ export default function Home() {
             })}
           </div>
 
-          {/* Section Footer */}
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
             <p className="text-xs font-medium text-text-muted">
               ONE PLATFORM · SEVEN SERVICE CATEGORIES
@@ -378,6 +372,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* How It Works */}
+      <HowItWorks />
+
+      {/* Latest Services */}
+      <LatestServices />
+
+      {/* Testimonials */}
+
+      {/* Footer */}
+      <HomeFooter />
     </main>
   );
 }
