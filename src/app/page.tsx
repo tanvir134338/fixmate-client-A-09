@@ -1,4 +1,6 @@
 import Link from "next/link";
+import PublicNavbar from "@/components/shared/public-navbar";
+import PublicFooter from "@/components/shared/public-footer";
 import {
   ArrowRight,
   Wrench,
@@ -11,12 +13,8 @@ import {
   Tv,
   Waves,
 } from "lucide-react";
-import ThemeToggle from "@/components/shared/theme-toggle";
-import {
-  HowItWorks,
-  LatestServices,
-  HomeFooter,
-} from "@/components/shared/home-sections";
+
+import { HowItWorks, LatestServices } from "@/components/shared/home-sections";
 
 const categories = [
   {
@@ -95,54 +93,7 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#172B3A] text-white transition-colors dark:bg-secondary dark:text-[#102B35]">
-              <Wrench size={22} />
-            </span>
-
-            <span className="text-2xl font-bold tracking-tight text-primary">
-              Fix<span className="text-secondary">Mate</span>
-            </span>
-          </Link>
-
-          <div className="hidden items-center gap-8 text-sm font-medium text-text-secondary md:flex">
-            <Link
-              href="/"
-              className="font-semibold text-primary transition hover:text-secondary"
-            >
-              Home
-            </Link>
-
-            <Link href="/services" className="transition hover:text-secondary">
-              Services
-            </Link>
-
-            <Link href="/about" className="transition hover:text-secondary">
-              About
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-
-            <Link
-              href="/sign-in"
-              className="hidden rounded-lg px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-surface-muted sm:block"
-            >
-              Sign In
-            </Link>
-
-            <Link
-              href="/sign-up"
-              className="rounded-lg bg-[#172B3A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#243E50] dark:bg-secondary dark:text-[#102B35] dark:hover:bg-[#55CBD5]"
-            >
-              Get Started
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <PublicNavbar />
 
       {/* Hero Section */}
       <section className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-16 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
@@ -379,10 +330,8 @@ export default function Home() {
       {/* Latest Services */}
       <LatestServices />
 
-      {/* Testimonials */}
-
       {/* Footer */}
-      <HomeFooter />
+      <PublicFooter />
     </main>
   );
 }
