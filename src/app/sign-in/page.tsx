@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
-export default function SignInPage() {
+function SignInForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const linkingGoogle = searchParams.get("error") === "account_not_linked";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -18,6 +25,7 @@ export default function SignInPage() {
     try {
       setLoading(true);
 
+      // Verify existing FixMate account
       const { error: signInError } = await authClient.signIn.email({
         email: email.trim(),
         password,
@@ -28,11 +36,50 @@ export default function SignInPage() {
         return;
       }
 
-      window.location.href = "/";
+      // Link Google after successful password authentication
+      if (linkingGoogle) {
+        const { error: linkError } = await authClient.linkSocial({
+          provider: "google",
+          callbackURL: `${window.location.origin}/`,
+        });
+
+        if (linkError) {
+          setError(linkError.message || "Unable to link your Google account.");
+        }
+
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setError("");
+
+    try {
+      setGoogleLoading(true);
+
+      const frontendURL = window.location.origin;
+
+      const { error: googleError } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${frontendURL}/`,
+        errorCallbackURL: `${frontendURL}/sign-in`,
+      });
+
+      if (googleError) {
+        setError(googleError.message || "Google sign in failed.");
+        setGoogleLoading(false);
+      }
+    } catch {
+      setError("Unable to sign in with Google. Please try again.");
+      setGoogleLoading(false);
     }
   };
 
@@ -56,6 +103,72 @@ export default function SignInPage() {
             Sign in to continue to your FixMate account.
           </p>
         </div>
+
+        {/* Google Sign In */}
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          disabled={googleLoading || loading || linkingGoogle}
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold text-[#172B3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {googleLoading ? (
+            "Connecting to Google..."
+          ) : (
+            <>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 48 48"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#EA4335"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"
+                  transform="translate(0 4)"
+                />
+                <path
+                  fill="#4285F4"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.8 46.98 24.55Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M10.53 28.59a14.4 14.4 0 0 1-.75-4.59c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.91 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
+                />
+              </svg>
+              Continue with Google
+            </>
+          )}
+        </button>
+
+        {/* Divider */}
+        <div className="my-6 flex items-center gap-4">
+          <div className="h-px flex-1 bg-slate-200" />
+
+          <span className="text-xs font-medium text-slate-400">
+            OR CONTINUE WITH EMAIL
+          </span>
+
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        {/* Google Linking Notice */}
+        {linkingGoogle && (
+          <div className="mb-5 rounded-lg border border-[#36B8C5]/30 bg-[#36B8C5]/10 p-4">
+            <p className="text-sm font-semibold text-[#172B3A]">
+              Verify Your Existing Account
+            </p>
+
+            <p className="mt-1 text-sm text-slate-600">
+              An existing FixMate account uses this Google email. Enter your
+              existing FixMate email and password to verify ownership. Google
+              linking will then start automatically.
+            </p>
+          </div>
+        )}
 
         {/* Sign In Form */}
         <form onSubmit={handleSignIn} className="space-y-5">
@@ -90,7 +203,9 @@ export default function SignInPage() {
                 Password
               </label>
 
-              <span className="text-xs text-slate-400">Forgot password?</span>
+              {!linkingGoogle && (
+                <span className="text-xs text-slate-400">Forgot password?</span>
+              )}
             </div>
 
             <div className="relative">
@@ -129,10 +244,16 @@ export default function SignInPage() {
           {/* Submit */}
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || googleLoading}
             className="w-full rounded-lg bg-[#172B3A] px-4 py-3 font-semibold text-white transition hover:bg-[#244457] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? "Signing In..." : "Sign In"}
+            {loading
+              ? linkingGoogle
+                ? "Verifying Account..."
+                : "Signing In..."
+              : linkingGoogle
+                ? "Verify Password & Link Google"
+                : "Sign In"}
           </button>
         </form>
 
@@ -148,5 +269,19 @@ export default function SignInPage() {
         </p>
       </div>
     </main>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7]">
+          <p className="text-sm text-slate-500">Loading...</p>
+        </main>
+      }
+    >
+      <SignInForm />
+    </Suspense>
   );
 }
