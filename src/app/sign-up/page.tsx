@@ -74,6 +74,7 @@ export default function SignUpPage() {
     }
   };
 
+  // Google Signup
   const handleGoogleSignUp = async () => {
     setError("");
 
@@ -84,6 +85,9 @@ export default function SignUpPage() {
         provider: "google",
         callbackURL: "/",
         errorCallbackURL: "/sign-up",
+        additionalData: {
+          role: role,
+        },
       });
 
       if (googleError) {
@@ -97,22 +101,22 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+    <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7] px-4 py-12 transition-colors duration-300 dark:bg-[#101C26]">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl transition-colors duration-300 dark:border-[#294354] dark:bg-[#172B3A]">
         {/* Header */}
         <div className="mb-8 text-center">
           <Link
             href="/"
-            className="text-3xl font-bold tracking-tight text-[#172B3A]"
+            className="text-3xl font-bold tracking-tight text-[#172B3A] dark:text-white"
           >
             Fix<span className="text-[#36B8C5]">Mate</span>
           </Link>
 
-          <h1 className="mt-6 text-2xl font-bold text-[#172B3A]">
+          <h1 className="mt-6 text-2xl font-bold text-[#172B3A] dark:text-white">
             Create your account
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Join FixMate and get your repair journey started.
           </p>
         </div>
@@ -122,7 +126,7 @@ export default function SignUpPage() {
           type="button"
           onClick={handleGoogleSignUp}
           disabled={googleLoading || loading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold text-[#172B3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold text-[#172B3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:hover:bg-[#203B4D]"
         >
           {googleLoading ? (
             "Connecting to Google..."
@@ -159,13 +163,13 @@ export default function SignUpPage() {
 
         {/* Divider */}
         <div className="my-6 flex items-center gap-4">
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-600" />
 
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
             OR SIGN UP WITH EMAIL
           </span>
 
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-600" />
         </div>
 
         {/* Sign Up Form */}
@@ -174,7 +178,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="name"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Full Name
             </label>
@@ -188,7 +192,7 @@ export default function SignUpPage() {
               required
               minLength={2}
               autoComplete="name"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
             />
           </div>
 
@@ -196,7 +200,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Email Address
             </label>
@@ -209,7 +213,7 @@ export default function SignUpPage() {
               placeholder="you@example.com"
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
             />
           </div>
 
@@ -217,7 +221,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="password"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Password
             </label>
@@ -231,20 +235,20 @@ export default function SignUpPage() {
                 placeholder="Create a strong password"
                 required
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-16 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A]"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A] dark:text-[#36B8C5] dark:hover:text-white"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
 
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               Minimum 6 characters, including uppercase and lowercase letters.
             </p>
           </div>
@@ -253,7 +257,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Confirm Password
             </label>
@@ -267,13 +271,13 @@ export default function SignUpPage() {
                 placeholder="Confirm your password"
                 required
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-16 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
               />
 
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A]"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A] dark:text-[#36B8C5] dark:hover:text-white"
                 aria-label={
                   showConfirmPassword
                     ? "Hide confirm password"
@@ -287,7 +291,7 @@ export default function SignUpPage() {
 
           {/* Account Role */}
           <div>
-            <label className="mb-3 block text-sm font-medium text-slate-700">
+            <label className="mb-3 block text-sm font-medium text-slate-700 dark:text-slate-200">
               I want to join as
             </label>
 
@@ -298,12 +302,12 @@ export default function SignUpPage() {
                 aria-pressed={role === "customer"}
                 className={`rounded-lg border p-4 text-left transition ${
                   role === "customer"
-                    ? "border-[#36B8C5] bg-[#36B8C5]/10 text-[#172B3A]"
-                    : "border-slate-300 text-slate-600 hover:border-slate-400"
+                    ? "border-[#36B8C5] bg-[#36B8C5]/10 text-[#172B3A] dark:text-white"
+                    : "border-slate-300 text-slate-600 hover:border-slate-400 dark:border-slate-600 dark:text-slate-300 dark:hover:border-slate-400"
                 }`}
               >
                 <span className="block font-semibold">Customer</span>
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
                   Find repair services
                 </span>
               </button>
@@ -314,12 +318,12 @@ export default function SignUpPage() {
                 aria-pressed={role === "technician"}
                 className={`rounded-lg border p-4 text-left transition ${
                   role === "technician"
-                    ? "border-[#36B8C5] bg-[#36B8C5]/10 text-[#172B3A]"
-                    : "border-slate-300 text-slate-600 hover:border-slate-400"
+                    ? "border-[#36B8C5] bg-[#36B8C5]/10 text-[#172B3A] dark:text-white"
+                    : "border-slate-300 text-slate-600 hover:border-slate-400 dark:border-slate-600 dark:text-slate-300 dark:hover:border-slate-400"
                 }`}
               >
                 <span className="block font-semibold">Technician</span>
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
                   Offer repair services
                 </span>
               </button>
@@ -330,7 +334,7 @@ export default function SignUpPage() {
           {error && (
             <p
               role="alert"
-              className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
+              className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600 dark:border dark:border-red-400/20 dark:bg-red-950/40 dark:text-red-300"
             >
               {error}
             </p>
@@ -340,18 +344,18 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="w-full rounded-lg bg-[#172B3A] px-4 py-3 font-semibold text-white transition hover:bg-[#244457] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#172B3A] px-4 py-3 font-semibold text-white transition hover:bg-[#244457] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#36B8C5] dark:text-[#101C26] dark:hover:bg-[#58CDD6]"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
         {/* Footer */}
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Already have an account?{" "}
           <Link
             href="/sign-in"
-            className="font-semibold text-[#239BA7] hover:underline"
+            className="font-semibold text-[#239BA7] hover:underline dark:text-[#36B8C5]"
           >
             Sign In
           </Link>

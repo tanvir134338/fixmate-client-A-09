@@ -25,7 +25,6 @@ function SignInForm() {
     try {
       setLoading(true);
 
-      // Verify existing FixMate account
       const { error: signInError } = await authClient.signIn.email({
         email: email.trim(),
         password,
@@ -36,7 +35,6 @@ function SignInForm() {
         return;
       }
 
-      // Link Google after successful password authentication
       if (linkingGoogle) {
         const { error: linkError } = await authClient.linkSocial({
           provider: "google",
@@ -84,22 +82,22 @@ function SignInForm() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+    <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7] px-4 py-12 transition-colors duration-300 dark:bg-[#101C26]">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl transition-colors duration-300 dark:border-[#294354] dark:bg-[#172B3A]">
         {/* Header */}
         <div className="mb-8 text-center">
           <Link
             href="/"
-            className="text-3xl font-bold tracking-tight text-[#172B3A]"
+            className="text-3xl font-bold tracking-tight text-[#172B3A] dark:text-white"
           >
             Fix<span className="text-[#36B8C5]">Mate</span>
           </Link>
 
-          <h1 className="mt-6 text-2xl font-bold text-[#172B3A]">
+          <h1 className="mt-6 text-2xl font-bold text-[#172B3A] dark:text-white">
             Welcome Back
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Sign in to continue to your FixMate account.
           </p>
         </div>
@@ -109,7 +107,7 @@ function SignInForm() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={googleLoading || loading || linkingGoogle}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold text-[#172B3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold text-[#172B3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:hover:bg-[#203B4D]"
         >
           {googleLoading ? (
             "Connecting to Google..."
@@ -146,23 +144,23 @@ function SignInForm() {
 
         {/* Divider */}
         <div className="my-6 flex items-center gap-4">
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-600" />
 
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
             OR CONTINUE WITH EMAIL
           </span>
 
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-slate-200 dark:bg-slate-600" />
         </div>
 
         {/* Google Linking Notice */}
         {linkingGoogle && (
           <div className="mb-5 rounded-lg border border-[#36B8C5]/30 bg-[#36B8C5]/10 p-4">
-            <p className="text-sm font-semibold text-[#172B3A]">
+            <p className="text-sm font-semibold text-[#172B3A] dark:text-white">
               Verify Your Existing Account
             </p>
 
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
               An existing FixMate account uses this Google email. Enter your
               existing FixMate email and password to verify ownership. Google
               linking will then start automatically.
@@ -176,7 +174,7 @@ function SignInForm() {
           <div>
             <label
               htmlFor="email"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200"
             >
               Email Address
             </label>
@@ -189,7 +187,7 @@ function SignInForm() {
               placeholder="you@example.com"
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
             />
           </div>
 
@@ -198,13 +196,15 @@ function SignInForm() {
             <div className="mb-2 flex items-center justify-between">
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-200"
               >
                 Password
               </label>
 
               {!linkingGoogle && (
-                <span className="text-xs text-slate-400">Forgot password?</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">
+                  Forgot password?
+                </span>
               )}
             </div>
 
@@ -217,14 +217,14 @@ function SignInForm() {
                 placeholder="Enter your password"
                 required
                 autoComplete="current-password"
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 pr-16 text-sm outline-none transition focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#36B8C5] focus:ring-2 focus:ring-[#36B8C5]/20 dark:border-slate-600 dark:bg-[#101C26] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#36B8C5]"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A]"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#239BA7] hover:text-[#172B3A] dark:text-[#36B8C5] dark:hover:text-white"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -235,7 +235,7 @@ function SignInForm() {
           {error && (
             <p
               role="alert"
-              className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
+              className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600 dark:border dark:border-red-400/20 dark:bg-red-950/40 dark:text-red-300"
             >
               {error}
             </p>
@@ -245,7 +245,7 @@ function SignInForm() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="w-full rounded-lg bg-[#172B3A] px-4 py-3 font-semibold text-white transition hover:bg-[#244457] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#172B3A] px-4 py-3 font-semibold text-white transition hover:bg-[#244457] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#36B8C5] dark:text-[#101C26] dark:hover:bg-[#58CDD6]"
           >
             {loading
               ? linkingGoogle
@@ -258,11 +258,11 @@ function SignInForm() {
         </form>
 
         {/* Footer */}
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Don&apos;t have an account?{" "}
           <Link
             href="/sign-up"
-            className="font-semibold text-[#239BA7] hover:underline"
+            className="font-semibold text-[#239BA7] hover:underline dark:text-[#36B8C5]"
           >
             Create Account
           </Link>
@@ -276,8 +276,10 @@ export default function SignInPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7]">
-          <p className="text-sm text-slate-500">Loading...</p>
+        <main className="flex min-h-screen items-center justify-center bg-[#F1F5F7] dark:bg-[#101C26]">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Loading...
+          </p>
         </main>
       }
     >
