@@ -16,9 +16,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
 const API_BASE_URL =
-  process.env.NODE_ENV === "production"
-    ? "https://fixmate-api-f9a1.onrender.com"
-    : "http://localhost:5000";
+  process.env.NODE_ENV === "production" ? "" : "http://localhost:5000";
 
 const categories = [
   "Smartphone",

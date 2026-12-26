@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
         destination:
           "https://fixmate-api-f9a1.onrender.com/api/services/:path*",
       },
+
+      // Image Upload Proxy
+      {
+        source: "/api/upload/image",
+        destination: "https://fixmate-api-f9a1.onrender.com/api/upload/image",
+      },
     ];
   },
 };
