@@ -17,7 +17,6 @@ const nextConfig: NextConfig = {
     },
   },
 
-  // Proxy API requests through the frontend domain
   async rewrites() {
     return [
       // Better Auth Proxy
@@ -30,6 +29,13 @@ const nextConfig: NextConfig = {
       {
         source: "/api/admin/:path*",
         destination: "https://fixmate-api-f9a1.onrender.com/api/admin/:path*",
+      },
+
+      // Services API Proxy
+      {
+        source: "/api/services/:path*",
+        destination:
+          "https://fixmate-api-f9a1.onrender.com/api/services/:path*",
       },
     ];
   },
